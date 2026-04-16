@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "6sOwNfBAol0=",
+  "success": true,
+  "projectFilePath": "D:\\Dropbox\\Coherent\\Modulation Transfer Function\\MTF\\ModulationTransferFunction\\ModulationTransferFunction\\ModulationTransferFunction.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\hungl\\.nuget\\packages\\materialdesigncolors\\5.3.1\\materialdesigncolors.5.3.1.nupkg.sha512",
+    "C:\\Users\\hungl\\.nuget\\packages\\materialdesignthemes\\5.3.1\\materialdesignthemes.5.3.1.nupkg.sha512",
+    "C:\\Users\\hungl\\.nuget\\packages\\microsoft.xaml.behaviors.wpf\\1.1.142\\microsoft.xaml.behaviors.wpf.1.1.142.nupkg.sha512"
+  ],
+  "logs": []
+}

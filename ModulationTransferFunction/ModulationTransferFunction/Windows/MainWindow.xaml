@@ -1,0 +1,212 @@
+﻿<Window x:Class="ModulationTransferFunction.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:ModulationTransferFunction"
+        xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
+        xmlns:UserControl="clr-namespace:ModulationTransferFunction.UserControls"
+        WindowStyle="None"
+        Style="{StaticResource MaterialDesignWindow}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Name="mainWindow"
+        mc:Ignorable="d"
+        Title="Modulation Transfer Function (Designed by NPI AO-Vietnam, Developed by Hung La)" Height="600" Width="800">
+
+    <!--<Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/MainResource.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>-->
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedWindowCommand}" CommandParameter="{Binding ElementName=mainWindow}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0 0 0 0">
+            <UserControl:UserControl_ControlBar Tag="{Binding ElementName=mainWindow, Path=Title}"></UserControl:UserControl_ControlBar>
+        </Grid>
+
+        <Grid
+            Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Border
+                BorderBrush="LightSkyBlue"
+                BorderThickness="2">
+
+                <DockPanel>
+
+                    <DockPanel.Resources>
+                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedLightButton}">
+                            <Setter Property="Height" Value="80"></Setter>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+                            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+                            <Setter Property="Margin" Value="3"></Setter>
+                            <Setter Property="Padding" Value="2"></Setter>
+                        </Style>
+                    </DockPanel.Resources>
+
+                    <Button
+                        x:Name="Button_HomePage"
+                        DockPanel.Dock="Top"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        ToolTip="Open Home Page"
+                        IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                        Command="{Binding Button_HomePage}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <materialDesign:PackIcon Kind="Home" HorizontalAlignment="Center" Width="30" Height="30"/>
+                            </Grid>
+                            <TextBlock Grid.Row="1" Text="Home" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                        </Grid>
+                    </Button>
+
+                    <Button
+                        x:Name="Button_Transport"
+                        DockPanel.Dock="Top"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        ToolTip="Open Home Page"
+                        IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                        Command="{Binding Button_HomePage}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <materialDesign:PackIcon Kind="Altimeter" HorizontalAlignment="Center" Width="30" Height="30"/>
+                            </Grid>
+                            <TextBlock Grid.Row="1" Text="Transport" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                        </Grid>
+                    </Button>
+
+                    <Button
+                        x:Name="Button_MTF"
+                        DockPanel.Dock="Top"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                        Command="{Binding Button_MTFPage}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <materialDesign:PackIcon Kind="BullseyeArrow" HorizontalAlignment="Center" Width="30" Height="30"/>
+                            </Grid>
+                            <TextBlock Grid.Row="1" Text="MTF" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                        </Grid>
+                    </Button>
+
+                    <Button
+                        x:Name="Button_Calibration"
+                        DockPanel.Dock="Top"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                        Command="{Binding Button_CalibrationPage}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <materialDesign:PackIcon Kind="Target" HorizontalAlignment="Center" Width="30" Height="30"/>
+                            </Grid>
+                            <TextBlock Grid.Row="1" Text="Calibration" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                        </Grid>
+                    </Button>
+
+                    <Button
+                        x:Name="Button_Information"
+                        DockPanel.Dock="Top"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                        Command="{Binding Button_AboutPage}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <materialDesign:PackIcon Kind="InformationVariant" HorizontalAlignment="Center" Width="30" Height="30"/>
+                            </Grid>
+                            <TextBlock Grid.Row="1" Text="About" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                        </Grid>
+                    </Button>
+
+                    <Canvas
+                        DockPanel.Dock="Bottom">
+                        <Button
+                            Canvas.Bottom="0"
+                            x:Name="Button_StopSequence"
+                            materialDesign:ButtonAssist.CornerRadius="5"
+                            Width="70"
+                            ToolTip="Stop Sequence"
+                            IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition></RowDefinition>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <materialDesign:PackIcon Kind="CloseOctagon" HorizontalAlignment="Center" Width="30" Height="30"/>
+                                </Grid>
+                                <TextBlock Grid.Row="1" Text="Stop" HorizontalAlignment="Center" Margin="0 5 0 0"></TextBlock>
+                            </Grid>
+
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0,1" StartPoint="1,0">
+                                    <GradientStop Color="Red" Offset="1.6"/>
+                                    <GradientStop Color="LightPink" />
+                                    <GradientStop Color="WhiteSmoke" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                        </Button>
+                    </Canvas>
+
+                </DockPanel>
+            </Border>
+
+            <Border
+                Grid.Column="1"
+                BorderBrush="SkyBlue"
+                BorderThickness="1">
+                
+                <Frame 
+                    x:Name="MainFrame" 
+                    Content="{Binding SelectedPage}" 
+                    NavigationUIVisibility="Hidden">
+                </Frame>
+            </Border>
+
+        </Grid>
+
+    </Grid>
+    
+</Window>
